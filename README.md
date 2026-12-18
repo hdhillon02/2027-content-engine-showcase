@@ -26,33 +26,21 @@ Built by **Harneet Dhillon**, SF creator and growth marketer.
 Each helper reads the same rulebook in Notion, does its job on a schedule, and writes its results back to Notion. The creator gets a phone ping only when something needs her. Nothing is ever sent or posted without her.
 
 ```mermaid
-flowchart LR
-    subgraph S[Sources]
-        G[Gmail]
-        C[Google Calendar]
-        E[Event sites]
-        IG[Instagram]
-        X[X + LinkedIn]
-    end
-    subgraph H[AI helpers]
-        CC[Claude Code<br/>9 cloud tasks + Sunday session]
-        D[Claude Duet<br/>daily inbox]
-        M[Muse<br/>Instagram]
-        GR[Grok<br/>X trends + stats]
-    end
-    subgraph N[Notion hub]
-        R[Rulebook<br/>Rules · Strategy · Voice · Collab Taste]
-        T[Tables<br/>Content Calendar · Events · Collab Pipeline<br/>Idea Bank · Hook Library · Analytics<br/>Draft vs Final · Learnings · Run Log]
-    end
-    ME((Creator<br/>decides))
-    OUT[Sends + posts<br/>herself, always]
-
-    S -- read --> H
-    H -- write drafts --> T
-    R -- read rules --> H
-    N -- review --> ME
-    ME --> OUT
-    OUT -. edits + yes/no answers .-> N
+flowchart TB
+    S["<b>Sources</b><br/>Gmail · Google Calendar · Event sites · Instagram · X + LinkedIn"]
+    CC["<b>Claude Code</b><br/>9 cloud tasks +<br/>Sunday session"]
+    D["<b>Claude Duet</b><br/>daily inbox"]
+    M["<b>Muse</b><br/>Instagram"]
+    GR["<b>Grok</b><br/>X trends + stats"]
+    N["<b>Notion hub</b><br/>Rulebook: Rules · Strategy · Voice · Collab Taste<br/>Tables: Calendar · Events · Collabs · Ideas · Hooks<br/>Analytics · Draft vs Final · Learnings · Run Log"]
+    ME(["<b>Creator decides</b><br/>Sunday session + phone pings"])
+    OUT["<b>Sends + posts herself, always</b>"]
+    S --> CC & D & M & GR
+    CC & D & M & GR <-- "write drafts · read rules" --> N
+    N -- review --> ME --> OUT
+    OUT -. "edits + yes/no answers flow back" .-> N
+    style CC fill:#ff4a1c,color:#fff,stroke:#ff4a1c
+    style ME fill:#ff4a1c,color:#fff,stroke:#ff4a1c
 ```
 
 Every arrow out of the helpers lands in Notion, never in someone's inbox. The only path to the outside world runs through her.
@@ -95,6 +83,7 @@ flowchart LR
     C --> D{Same edit<br/>3x?}
     D -- yes --> P[Propose a rule]
     P --> Y[She says yes<br/>rulebook updates]
+    style Y fill:#ff4a1c,color:#fff,stroke:#ff4a1c
     Y -. next draft starts from better rules .-> A
 ```
 
