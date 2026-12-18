@@ -1,6 +1,6 @@
 # 2027 Content Engine
 
-**An AI team that runs a solo creator's content business in the background.** It finds events and brand deals, drafts posts, newsletters and pitches, tracks payments, and learns from every edit. The creator only decides and hits send.
+**An AI team that runs a solo creator's content business in the background.** It finds brand deals, drafts posts and pitches, tracks payments, and learns from every edit. The creator only decides and hits send.
 
 Built with [Claude Code](https://claude.com/claude-code) as the main brain, plus Muse (Instagram), Grok (X) and Claude Duet (daily inbox helpers). Everything is stored in Notion.
 
@@ -16,8 +16,8 @@ Built by **Harneet Dhillon**, SF creator and growth marketer.
 
 | | |
 |---|---|
-| **17** skills | one per job (events, pitches, payments, planning, briefs...) |
-| **9** scheduled cloud tasks | run on their own, Tue to Sun |
+| **13** skills | one per job (pitches, payments, planning, briefs, feedback...) |
+| **6** scheduled cloud tasks | run on their own through the week |
 | **4** AI helpers | share one rulebook in Notion |
 | **1** weekly session | 90 minutes on Sunday is all the creator spends |
 
@@ -27,12 +27,12 @@ Each helper reads the same rulebook in Notion, does its job on a schedule, and w
 
 ```mermaid
 flowchart TB
-    S["<b>Sources</b><br/>Gmail · Google Calendar · Event sites · Instagram · X + LinkedIn"]
-    CC["<b>Claude Code</b><br/>9 cloud tasks +<br/>Sunday session"]
+    S["<b>Sources</b><br/>Gmail · Google Calendar · Instagram · X + LinkedIn · the web"]
+    CC["<b>Claude Code</b><br/>6 cloud tasks +<br/>Sunday session"]
     D["<b>Claude Duet</b><br/>daily inbox"]
     M["<b>Muse</b><br/>Instagram"]
     GR["<b>Grok</b><br/>X trends + stats"]
-    N["<b>Notion hub</b><br/>Rulebook: Rules · Strategy · Voice · Collab Taste<br/>Tables: Calendar · Events · Collabs · Ideas · Hooks<br/>Analytics · Draft vs Final · Learnings · Run Log"]
+    N["<b>Notion hub</b><br/>Rulebook: Rules · Strategy · Voice · Collab Taste<br/>Tables: Calendar · Collabs · Ideas · Hooks<br/>Analytics · Draft vs Final · Learnings · Run Log"]
     ME(["<b>Creator decides</b><br/>Sunday session + phone pings"])
     OUT["<b>Sends + posts herself, always</b>"]
     S --> CC & D & M & GR
@@ -51,21 +51,21 @@ Lanes stop helpers from doing the same job twice and make it obvious what to fix
 
 | Helper | Its jobs | When |
 |---|---|---|
-| **Claude Code (cloud)** | Weekly events list, newsletter + event post drafts, collab pitches, payment tracking + nudges, urgent email alerts, learning loops, Sunday Brief + health check | Scheduled, Tue to Sun |
+| **Claude Code (cloud)** | Collab pitches, payment tracking + nudges, urgent email alerts, learning loops, Sunday Brief + health check | Scheduled, all week |
 | **Claude Code (Sunday)** | Plan the week, write X + LinkedIn posts together, hook evals, strategy review | Sunday, 90 min |
-| **Claude Duet** | Emails that need a reply today, top 3 for tomorrow, event RSVPs to calendar | Daily |
-| **Muse** | Instagram events, captions, idea saves, DM triage, monthly Instagram insights | Weekly + on request |
+| **Claude Duet** | Emails that need a reply today, top 3 for tomorrow | Daily |
+| **Muse** | Instagram captions, idea saves, DM triage, monthly Instagram insights | Weekly + on request |
 | **Grok** | Logs every X post, finds winning hooks + trends, reply ideas, monthly X + LinkedIn insights | Weekdays + Saturdays |
 
 ## A week
 
-The creator is needed twice (**bold**). Everything else runs on a schedule and stays quiet unless something needs her.
+The creator is needed once (**bold**). Everything else runs on a schedule and stays quiet unless something needs her.
 
 | Day | What runs |
 |---|---|
 | Mon | Payment check · reply ideas |
-| Tue | Find this week's events · reply ideas |
-| Wed | "Events ready" ping · **pick events** · newsletter + event post drafts · payment check |
+| Tue | Reply ideas |
+| Wed | Payment check · reply ideas |
 | Thu | Reply ideas |
 | Fri | Payment check · reply ideas |
 | Sat | Collab pitches drafted · X stats, hooks + trends · learning loops |
@@ -87,7 +87,7 @@ flowchart LR
     Y -. next draft starts from better rules .-> A
 ```
 
-The same loop runs for events (Use / Not this time / Never again), hooks, collab pitches and strategy recommendations, where every yes or no gets a one-line "why".
+The same loop runs for hooks, collab pitches and strategy recommendations, where every yes or no gets a one-line "why".
 
 | Piece | What it does |
 |---|---|
@@ -123,7 +123,7 @@ See [`template/`](template/):
 |---|---|
 | [`template/CLAUDE.md`](template/CLAUDE.md) | Project instructions: roles, safety net, voice loop, feedback rules |
 | [`template/.claude/settings.json`](template/.claude/settings.json) | Blocks send and delete tools |
-| [`template/.claude/skills/`](template/.claude/skills/) | 3 example skills: events-gather, learning-loops, health-check |
+| [`template/.claude/skills/`](template/.claude/skills/) | 3 example skills: collab-run, learning-loops, health-check |
 | [`template/reference/run-logging.md`](template/reference/run-logging.md) | How each scheduled run logs itself |
 | [`template/NOTION-SETUP.md`](template/NOTION-SETUP.md) | The pages and tables to create |
 
@@ -132,7 +132,7 @@ Quick start:
 2. Connect Notion, Gmail and Google Calendar.
 3. Create the Notion pages and tables in `NOTION-SETUP.md`, then put their IDs in `reference/notion-ids.md`.
 4. Fill the `[brackets]` in `CLAUDE.md` and the skills.
-5. Run a skill by hand (`/events-gather`) until you like the output, then schedule it.
+5. Run a skill by hand (`/collab-run`) until you like the output, then schedule it.
 
 ## Built with
 

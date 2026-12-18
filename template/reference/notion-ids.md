@@ -10,7 +10,6 @@ Fill these in after you create the pages and tables in NOTION-SETUP.md.
 | Voice | [id] |
 | Collab Taste | [id] |
 | Content Calendar | [collection id] |
-| Events This Week | [collection id] |
 | Collab Pipeline | [collection id] |
 | Idea Bank | [collection id] |
 | Draft vs Final Log | [collection id] |

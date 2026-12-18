@@ -14,7 +14,6 @@ Create one hub page, then these under it.
 | Table | Key fields |
 |---|---|
 | Content Calendar | Name, Date, Platform, Status, Caption, Hook |
-| Events This Week | Event, Date, Where, Link, Price, Category, Why it's good, Found by, Week of, Opinion (Use / Not this time / Never again), Pick, Status |
 | Collab Pipeline | Brand, Score, Draft link, Your call, Why, Outcome, Run date |
 | Idea Bank | Idea, Type (incl. "My winning hook"), Source, Status (New / Planned / Made / Parked) |
 | Draft vs Final Log | Item, Date, Tool, Platform, Draft, Final, What changed, Suggested rule, Rule status |

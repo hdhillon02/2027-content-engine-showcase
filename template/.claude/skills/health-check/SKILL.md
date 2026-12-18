@@ -14,7 +14,6 @@ Source: Engine Run Log. Match a run by its Skill. No log row = look for the lane
 
 | Lane | Expected | Trace if no log row |
 |---|---|---|
-| events-gather | Tue | New Events This Week rows, Found by = Claude |
 | collab-run | Sat | Collab Pipeline rows with this Saturday's run date |
 | learning-loops | Sat evening | Draft vs Final Log or Learnings Log rows edited Sat |
 | urgent-email-check | Every 2h | No rows can just mean nothing urgent: say "no alerts", not "missed" |
@@ -22,7 +21,6 @@ Source: Engine Run Log. Match a run by its Skill. No log row = look for the lane
 | [your other lanes] | [when] | [trace] |
 
 ## 2. Anything stale?
-- Events This Week: no rows for next week.
 - Draft vs Final Log: empty Final older than 14 days (count + oldest link).
 - Voice Feedback Inbox: rows still New after 14 days.
 - Learnings Log: recommendations with no "why" after 7 days; experiments past their result date.
@@ -32,7 +30,6 @@ Use only signals that already exist. Show this week, and last week if known.
 
 | Lane | Score | Source |
 |---|---|---|
-| Events | Use rate = Use / rows for the week | Events This Week |
 | Collabs | Pitches approved / graded, + replies | Collab Pipeline |
 | Voice | Average edit % by mode | Draft vs Final Log |
 | Urgent emails | Thumbs up / thumbs given | Engine Run Log |
