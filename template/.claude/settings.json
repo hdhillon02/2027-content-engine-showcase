@@ -1,0 +1,15 @@
+{
+  "_comment": "Replace the server names with the names your connectors use (see /mcp). These tools are blocked so the engine can only draft, never send or delete.",
+  "permissions": {
+    "deny": [
+      "mcp__gmail__send_message",
+      "mcp__gmail__reply",
+      "mcp__gmail__forward",
+      "mcp__gmail__trash_message",
+      "mcp__gmail__trash_thread",
+      "mcp__notion__notion-delete-pages",
+      "mcp__notion__notion-delete-databases",
+      "mcp__google-calendar__delete_event"
+    ]
+  }
+}

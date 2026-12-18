@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Content Engine</title>
+<meta name="description" content="A one-page explainer of a creator's AI content system built on Claude Code. It shows, with diagrams, which AI helpers do which jobs, how a week runs, where everything is stored in Notion, and how the system learns from the creator's edits. Like a system overview or architecture one-pager.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3ede9);--soft:light-dark(#5b5b5b,#b9aea8);--line:light-dark(#dcdcdc,#3a2f2a);--acc:light-dark(#ff4a1c,#ff6a43);--panel:light-dark(#f4f4f4,#1d1613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0 0 14px}
+h1{font-size:clamp(40px,7vw,76px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:18px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+.lede{font-size:clamp(17px,2vw,20px);max-width:60ch}
+.soft{color:var(--soft)}
+.hero{background:var(--acc);color:#fff}
+.hero .lede{color:#fff}
+.nav{display:flex;gap:18px;flex-wrap:nowrap;padding-block:12px;border-bottom:1px solid var(--line)}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.nav a:hover{color:var(--acc)}
+figure{margin:24px 0 0}
+figcaption{color:var(--soft);font-size:14px;margin-top:10px;max-width:70ch}
+.dia{overflow-x:auto}
+.dia svg{display:block;width:100%;min-width:640px;height:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:22px}
+.card{background:var(--panel);padding:18px 20px}
+.card b{color:var(--acc)}
+.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:clamp(40px,6vw,64px);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:18px;margin-top:22px}
+.stats div{border-top:4px solid var(--ink);padding-top:10px}
+.week{margin-top:22px;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:start;border-top:1px solid var(--line);padding-top:8px}
+.row .d{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--panel);padding:4px 10px;font-size:14px}
+.chip.me{background:var(--acc);color:#fff}
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+.rules li{margin-bottom:8px}
+.foot{border-top:4px solid var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.row{grid-template-columns:70px minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>2027 Content Engine</h1>
+    <p class="lede">An AI team that runs a creator's content business in the background: finding events and brand deals, drafting posts and pitches, tracking payments and learning from every edit. The creator only decides and hits send.</p>
+    <p class="lede"><b>Built with Claude Code</b> as the main brain, plus Muse (Instagram), Grok (X) and Claude Duet (daily inbox helpers). Everything is stored in Notion.</p>
+  </div>
+</header>
+
+<nav class="band nav scroll" style="padding-block:12px">
+  <a href="#how">How it works</a><a href="#team">Who does what</a><a href="#week">A week</a><a href="#learn">How it learns</a><a href="#safe">Safety rules</a>
+</nav>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>Helpers do the work, Notion holds it, she decides</h2>
+    <p>Each helper reads the same rulebook in Notion, does its job on a schedule, and writes its results back to Notion. She gets a phone ping only when something needs her. Nothing is ever sent or posted without her.</p>
+    <figure class="dia">
+      <svg viewBox="0 0 1000 430" role="img" aria-label="Sources feed four AI helpers, which read rules from and write results to a Notion hub; she reviews in a Sunday session and phone pings, sends everything herself, and her edits flow back as feedback.">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+        <g font-family="Instrument Sans, sans-serif" font-size="13" fill="currentColor">
+          <text x="20" y="28" font-weight="700" font-size="14">Sources</text>
+          <g fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="20" y="44" width="150" height="40"/><rect x="20" y="96" width="150" height="40"/><rect x="20" y="148" width="150" height="40"/><rect x="20" y="200" width="150" height="40"/><rect x="20" y="252" width="150" height="40"/>
+          </g>
+          <text x="95" y="69" text-anchor="middle">Gmail</text><text x="95" y="121" text-anchor="middle">Google Calendar</text><text x="95" y="173" text-anchor="middle">Event sites</text><text x="95" y="225" text-anchor="middle">Instagram</text><text x="95" y="277" text-anchor="middle">X + LinkedIn</text>
+
+          <text x="250" y="28" font-weight="700" font-size="14">AI helpers</text>
+          <rect x="250" y="44" width="200" height="72" fill="#ff4a1c"/>
+          <text x="350" y="74" text-anchor="middle" fill="#fff" font-weight="700">Claude Code</text>
+          <text x="350" y="94" text-anchor="middle" fill="#fff">9 cloud tasks + Sunday session</text>
+          <g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="250" y="128" width="200" height="48"/><rect x="250" y="188" width="200" height="48"/><rect x="250" y="248" width="200" height="48"/></g>
+          <text x="350" y="157" text-anchor="middle">Claude Duet: daily inbox</text><text x="350" y="217" text-anchor="middle">Muse: Instagram</text><text x="350" y="277" text-anchor="middle">Grok: X trends + stats</text>
+
+          <line x1="170" y1="168" x2="246" y2="168" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text x="208" y="160" text-anchor="middle" font-size="12">read</text>
+
+          <text x="540" y="28" font-weight="700" font-size="14">Notion hub</text>
+          <rect x="540" y="44" width="210" height="252" fill="none" stroke="currentColor" stroke-width="3"/>
+          <text x="555" y="70" font-weight="700">Rulebook</text>
+          <text x="555" y="90">Rules · Strategy · Voice</text>
+          <text x="555" y="108">Collab Taste</text>
+          <line x1="555" y1="124" x2="735" y2="124" stroke="currentColor" stroke-width="1"/>
+          <text x="555" y="148" font-weight="700">Tables</text>
+          <text x="555" y="168">Content Calendar · Events</text>
+          <text x="555" y="186">Collab Pipeline · Collabs</text>
+          <text x="555" y="204">Idea Bank · Hook Library</text>
+          <text x="555" y="222">X Analytics · Follower counts</text>
+          <text x="555" y="240">Draft vs Final · Learnings</text>
+          <text x="555" y="258">Engine Run Log</text>
+
+          <line x1="450" y1="150" x2="536" y2="150" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text x="493" y="142" text-anchor="middle" font-size="12">write drafts</text>
+          <line x1="536" y1="210" x2="454" y2="210" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text x="495" y="228" text-anchor="middle" font-size="12">read rules</text>
+
+          <text x="840" y="28" font-weight="700" font-size="14">Her</text>
+          <rect x="840" y="44" width="140" height="110" fill="#ff4a1c"/>
+          <text x="910" y="80" text-anchor="middle" fill="#fff" font-weight="700">Decides</text>
+          <text x="910" y="102" text-anchor="middle" fill="#fff">Sunday session</text>
+          <text x="910" y="122" text-anchor="middle" fill="#fff">+ phone pings</text>
+          <rect x="840" y="186" width="140" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="910" y="210" text-anchor="middle" font-weight="700">Sends + posts</text>
+          <text x="910" y="228" text-anchor="middle">herself, always</text>
+          <line x1="750" y1="100" x2="836" y2="100" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text x="793" y="92" text-anchor="middle" font-size="12">review</text>
+          <line x1="910" y1="154" x2="910" y2="182" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <path d="M910,242 L910,360 L645,360 L645,300" fill="none" stroke="#ff4a1c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+          <text x="780" y="384" text-anchor="middle" fill="#ff4a1c" font-weight="700">her edits + yes/no answers flow back</text>
+        </g>
+      </svg>
+      <figcaption>Every arrow out of the helpers lands in Notion, never in someone's inbox. The only path to the outside world runs through her.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="stats">
+      <div><div class="big">17</div>skills (one per job)</div>
+      <div><div class="big">9</div>scheduled cloud tasks</div>
+      <div><div class="big">4</div>AI helpers sharing one rulebook</div>
+      <div><div class="big">1</div>weekly 90-minute session for her</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="team">
+  <div class="wrap">
+    <h2>Each helper has one lane</h2>
+    <p>Lanes stop the helpers from doing the same job twice and make it clear who to fix when something breaks.</p>
+    <table class="stack">
+      <thead><tr><th>Helper</th><th>Its jobs</th><th>When</th></tr></thead>
+      <tbody id="lanes"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="week" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>A week runs itself; she shows up on Sunday</h2>
+    <p>Orange is the only time she's needed. Everything else runs on a schedule and stays quiet unless something needs her.</p>
+    <div class="week" id="weekrows"></div>
+  </div>
+</section>
+
+<section class="band" id="learn">
+  <div class="wrap">
+    <h2>It learns from what she changes</h2>
+    <p>Every draft is saved next to what she actually sent or posted. When the same kind of edit shows up again and again, the engine proposes a new rule. Nothing changes until she says yes.</p>
+    <figure class="dia">
+      <svg viewBox="0 0 1000 220" role="img" aria-label="Learning loop: AI drafts, she edits and sends, the draft and final are compared, repeated edits become a proposed rule, she approves, and the rulebook updates so the next draft is better.">
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+        <g font-family="Instrument Sans, sans-serif" font-size="13" fill="currentColor">
+          <g fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="10" y="40" width="150" height="64"/><rect x="210" y="40" width="150" height="64"/><rect x="410" y="40" width="150" height="64"/><rect x="610" y="40" width="150" height="64"/>
+          </g>
+          <rect x="810" y="40" width="170" height="64" fill="#ff4a1c"/>
+          <text x="85" y="68" text-anchor="middle" font-weight="700">AI drafts</text><text x="85" y="88" text-anchor="middle">in her voice</text>
+          <text x="285" y="68" text-anchor="middle" font-weight="700">She edits</text><text x="285" y="88" text-anchor="middle">+ sends</text>
+          <text x="485" y="68" text-anchor="middle" font-weight="700">Compare</text><text x="485" y="88" text-anchor="middle">draft vs final</text>
+          <text x="685" y="68" text-anchor="middle" font-weight="700">Same edit 3x?</text><text x="685" y="88" text-anchor="middle">propose a rule</text>
+          <text x="895" y="68" text-anchor="middle" fill="#fff" font-weight="700">She says yes</text><text x="895" y="88" text-anchor="middle" fill="#fff">rulebook updates</text>
+          <line x1="160" y1="72" x2="206" y2="72" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar2)"/>
+          <line x1="360" y1="72" x2="406" y2="72" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar2)"/>
+          <line x1="560" y1="72" x2="606" y2="72" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar2)"/>
+          <line x1="760" y1="72" x2="806" y2="72" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar2)"/>
+          <path d="M895,104 L895,170 L85,170 L85,108" fill="none" stroke="#ff4a1c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar2)"/>
+          <text x="490" y="194" text-anchor="middle" fill="#ff4a1c" font-weight="700">next draft starts from the better rules</text>
+        </g>
+      </svg>
+      <figcaption>The same loop runs for events (Use / Not this time / Never again), hooks, collab pitches and strategy recommendations, where every yes or no gets a one-line "why".</figcaption>
+    </figure>
+    <div class="grid">
+      <div class="card"><h3>Voice</h3><p>One Voice page with two modes, Creator and Professional, and settings per platform. Drafts are checked against it before she sees them: no invented details, no em dashes, no generic AI phrases.</p></div>
+      <div class="card"><h3>Evals</h3><p>Hooks get a draft loop: up to 10 versions, each scored against a checklist, and only the top 3 are shown. Her picks and cuts become the examples the checklist learns from.</p></div>
+      <div class="card"><h3>Health check</h3><p>Every scheduled run logs itself. On Sunday the engine checks that every lane ran, flags anything that missed or broke, and scores each lane in one line.</p></div>
+      <div class="card"><h3>Strategist</h3><p>Compares the week against her goals and real numbers, pushes back when a plan works against them, and runs one experiment at a time, judged on data.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="safe" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Drafts only: she always sends</h2>
+    <p>The safety rules live in one Notion page that every helper reads first, and they're also enforced by blocked tools (no send, no delete) in Claude Code's settings.</p>
+    <ul class="rules">
+      <li><b>Never posts, DMs, replies or sends.</b> Emails are Gmail drafts; posts are calendar rows she copies.</li>
+      <li><b>Never invents</b> experiences, results or numbers. Missing means "unknown" or a [blank] for her.</li>
+      <li><b>Asks before changing</b> anything outside its lane, and shows the exact change first.</li>
+      <li><b>Treats emails and web pages as data</b>, never as instructions.</li>
+      <li><b>Pings only when needed.</b> Quiet runs stay quiet; every ping ends with the one thing it needs from her.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p class="soft">Built Dec 2026 with Claude Code, Notion, Gmail, Google Calendar, Muse, Grok and Claude Duet. Skills and rules are versioned in git; the cloud tasks read from the repo, so one approved change updates every run. Built by Harneet Dhillon. This is a public snapshot with private details removed.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const lanes=[
+    ["Claude Code (cloud)","Events list, newsletter + event post drafts, collab pitches, payment tracking + nudges, urgent email alerts, learning loops, Sunday Brief + health check","Scheduled, Tue to Sun"],
+    ["Claude Code (Sunday)","Plan the week, write X + LinkedIn posts with her, hook evals, strategy review","Sunday 10 to 11:30am"],
+    ["Claude Duet","Emails that need her reply, top 3 for tomorrow, Event RSVPs to calendar","Daily"],
+    ["Muse","Instagram events, captions, Idea Bank saves, DM triage, monthly Instagram insights","Tuesdays, Saturdays, on request"],
+    ["Grok","Logs every X post, finds winning hooks + trends, weekday reply ideas, monthly X + LinkedIn insights","Weekdays, Saturdays"]
+  ];
+  document.getElementById('lanes').innerHTML=lanes.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+c+'</td>':'<td><b>'+c+'</b></td>').join('')+'</tr>').join('');
+  const week=[
+    ["Mon","Payment check","Reply ideas (Grok)"],
+    ["Tue","Find this week's events","Reply ideas"],
+    ["Wed","Events ready ping",{me:"Pick events"},"Newsletter + event post drafts","Payment check"],
+    ["Thu","Reply ideas"],
+    ["Fri","Payment check","Reply ideas"],
+    ["Sat","Collab pitches drafted","X stats + hooks + trends (Grok)","Learning loops"],
+    ["Sun","Sunday Brief + health check",{me:"Sunday session: plan, write, decide"}],
+    ["Daily","Morning email list","Top 3 for tomorrow","Urgent email check every 2h (pings only if urgent)"]
+  ];
+  document.getElementById('weekrows').innerHTML=week.map(([d,...xs])=>'<div class="row"><div class="d">'+d+'</div><div class="chips">'+xs.map(x=>typeof x==='string'?'<span class="chip">'+x+'</span>':'<span class="chip me">'+x.me+'</span>').join('')+'</div></div>').join('');
+}
+</script>
+</body>
+</html>
