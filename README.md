@@ -4,7 +4,7 @@
 
 Built with [Claude Code](https://claude.com/claude-code) as the main brain, plus Muse (Instagram), Grok (X) and Claude Duet (daily inbox helpers). Everything is stored in Notion.
 
-**[See the one-page visual explainer →](docs/index.html)**
+**[See the one-page visual explainer →](https://hdhillon02.github.io/2027-content-engine-showcase/)**
 
 Built by **Harneet Dhillon**, SF creator and growth marketer.
 
